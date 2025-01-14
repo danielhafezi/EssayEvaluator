@@ -2,6 +2,8 @@
 
 A Streamlit-based web application that uses a fine-tuned Phi-3.5 model to provide comprehensive essay evaluation and feedback.
 
+![App Overview](app_overview.png)
+
 ## Features
 
 - Essay scoring (1-6 scale) using a fine-tuned Phi-3.5 model
