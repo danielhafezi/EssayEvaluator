@@ -55,19 +55,35 @@ streamlit run app.py
    - Spelling check results
 5. Use the "Reset" button to evaluate another essay
 
+## Results
+
+The scoring model was built for an MSc dissertation (University of Northampton, January 2025). On 2,597 held-out essays, compared with human scores:
+
+| Metric | Phi-3.5 Mini before fine-tuning | Fine-tuned model |
+| --- | --- | --- |
+| Quadratic weighted kappa | 0.289 | **0.816** |
+| Mean absolute error (points) | 1.04 | **0.385** |
+| Exact agreement | 26.1% | **63.6%** |
+| Within one point | 74.3% | **98.0%** |
+
+These figures cover the 1 to 6 score only. The written feedback in this app (strengths, improvements, sentence clarity) comes from prompting the same model and was not evaluated. Full results, training details and limits are on the [model page](https://huggingface.co/DanielHafezi/essayevaluator).
+
+## Online demo
+
+`space/` holds a small Gradio app for Hugging Face Spaces (ZeroGPU) that scores an essay in the browser with no set-up. `model-card/README.md` is the source of the model page on Hugging Face.
+
 ## Technical Details
 
 - **Model**: [Fine-tuned Phi-3.5 mini model](https://huggingface.co/DanielHafezi/essayevaluator) (3.8B parameters)
   - Base model: microsoft/Phi-3.5-mini-instruct
-  - Training: Supervised fine-tuning on balanced dataset of scored academic essays
-  - Performance: Consistent scoring with structured numerical output
+  - Training: Supervised fine-tuning on a balanced set of scored argumentative essays
 - **Frontend**: Streamlit with custom CSS for enhanced UI
 - **Backend**: Python with the following key packages:
   - `streamlit`: Web interface
   - `requests`: API communication
   - `python-dotenv`: Environment configuration
   - `pyspellchecker`: Spelling analysis
-- **API Integration**: RESTful communication with Hugging Face Inference API
+- **API Integration**: RESTful communication with a Hugging Face Inference Endpoint
 
 ## Note
 
